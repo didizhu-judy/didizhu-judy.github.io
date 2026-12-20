@@ -7,7 +7,6 @@ redirect_from:
 ---
 {%- assign pubs = site.data.publications -%}
 {%- assign selected = pubs | where: "selected", true -%}
-{%- assign projects = pubs | where: "project", true -%}
 
 <section class="hero container" aria-labelledby="hero-name">
   <div class="bento">
@@ -58,42 +57,14 @@ redirect_from:
       </div>
     </div>
 
-    <div class="tile tile--research">
-      <p class="tile__label">Research</p>
-      <p class="tile__lead">I work on <em>post-training</em> large multimodal models: reinforcement learning for reasoning and perception, verifiable rewards, and the data and evaluation pipelines behind open model releases. A growing part of my work is on <em>multimodal agents</em> and <em>generation</em>.</p>
-    </div>
-
-    <div class="tile tile--about">
-      <p class="tile__label">About</p>
-      <p>I am currently a Postdoctoral Research Associate at Imperial College London, working with <a href="https://jiankangdeng.github.io/">Prof. Jiankang Deng</a> and <a href="https://wp.doc.ic.ac.uk/szafeiri/">Prof. Stefanos Zafeiriou</a>. I received my Ph.D. from Zhejiang University, advised by <a href="https://wuchaozju.github.io/">Prof. Chao Wu</a> and co-supervised by <a href="https://kunkuang.github.io/">Prof. Kun Kuang</a> and <a href="https://mypage.zju.edu.cn/wufei">Prof. Fei Wu</a>, and was fortunate to collaborate with Yibing Song at Alibaba DAMO Academy.</p>
-    </div>
-
-    <div class="tile tile--links">
-      <p class="tile__label">Contact</p>
-      <ul class="contact" aria-label="Contact and profiles">
-        <li class="contact__row">
-          <a href="mailto:{{ site.author.email }}">{% include icon.html name="mail" %}<span>Email</span><span class="contact__meta">{{ site.author.email }}</span></a>
-          <button class="icon-btn contact__copy" type="button" data-copy-text="{{ site.author.email }}" data-copy-label="Email address" aria-label="Copy email address">{% include icon.html name="copy" %}</button>
-        </li>
-        <li class="contact__row"><a href="{{ site.author.scholar }}">{% include icon.html name="scholar" %}<span>Google Scholar</span><span class="contact__meta">{% include icon.html name="arrow-up-right" %}</span></a></li>
-        <li class="contact__row"><a href="{{ site.author.github }}">{% include icon.html name="github" %}<span>GitHub</span><span class="contact__meta">{% include icon.html name="arrow-up-right" %}</span></a></li>
-        <li class="contact__row"><a href="{{ site.author.linkedin }}">{% include icon.html name="linkedin" %}<span>LinkedIn</span><span class="contact__meta">{% include icon.html name="arrow-up-right" %}</span></a></li>
-        <li class="contact__row"><a href="{{ site.author.x }}">{% include icon.html name="x" %}<span>X</span><span class="contact__meta">{% include icon.html name="arrow-up-right" %}</span></a></li>
+    <div class="hero__strip">
+      <p class="hero__bio">Postdoc at Imperial College London with <a href="https://jiankangdeng.github.io/">Prof. Jiankang Deng</a> and <a href="https://wp.doc.ic.ac.uk/szafeiri/">Prof. Stefanos Zafeiriou</a>, working on <em>post-training</em> large multimodal models: reinforcement learning for reasoning and perception, <em>multimodal agents</em> and <em>generation</em>. Ph.D. from Zhejiang University.</p>
+      <ul class="hero__links" aria-label="Profiles">
+        <li><a class="icon-btn icon-btn--outline" href="{{ site.author.scholar }}" aria-label="Google Scholar" title="Google Scholar">{% include icon.html name="scholar" %}</a></li>
+        <li><a class="icon-btn icon-btn--outline" href="{{ site.author.github }}" aria-label="GitHub" title="GitHub">{% include icon.html name="github" %}</a></li>
+        <li><a class="icon-btn icon-btn--outline" href="{{ site.author.linkedin }}" aria-label="LinkedIn" title="LinkedIn">{% include icon.html name="linkedin" %}</a></li>
+        <li><a class="icon-btn icon-btn--outline" href="{{ site.author.x }}" aria-label="X" title="X">{% include icon.html name="x" %}</a></li>
       </ul>
-    </div>
-
-    <div class="tile tile--models">
-      <p class="tile__label">Models</p>
-      <dl class="models" aria-label="Models I have worked on">
-        <div class="models__row">
-          <dt>Frontier models</dt>
-          <dd><a href="https://github.com/MiniMax-AI/MiniMax-M4">MiniMax-M4</a></dd>
-        </div>
-        <div class="models__row">
-          <dt>Open models</dt>
-          <dd><a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2/">LLaVA-OneVision-2</a><span class="models__sep" aria-hidden="true">·</span> <a href="https://mvp-ai-lab.github.io/LLaVA-OneVision-1.5-RL/">LLaVA-OneVision-1.5-RL</a><span class="models__sep" aria-hidden="true">·</span> <a href="https://arxiv.org/abs/2509.23661">LLaVA-OneVision-1.5</a></dd>
-        </div>
-      </dl>
     </div>
   </div>
 </section>
@@ -105,26 +76,40 @@ redirect_from:
       <h2 id="news-title" class="section__title">News</h2>
     </div>
   </header>
-  <div class="section__body">
-    <ol class="news" data-news>
-      {%- for item in site.data.news %}
-      <li class="news__item{% if forloop.index > 6 %} is-extra{% endif %}" data-date="{{ item.date | date: '%Y-%m-%d' }}">
-        <time class="news__date" datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: "%b %Y" }}</time>
-        <span class="news__kind news__kind--{{ item.kind }}">{{ item.kind | capitalize }}</span>
-        <p class="news__text">{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
-      </li>
-      {%- endfor %}
-    </ol>
-    <button class="btn btn--ghost news__toggle" type="button" aria-expanded="false" data-news-toggle hidden>
-      <span data-news-toggle-label>Show all {{ site.data.news | size }} updates</span>{% include icon.html name="arrow-down" %}
-    </button>
+  <ol class="news" data-news>
+    {%- for item in site.data.news %}
+    <li class="news__item{% if forloop.index > 6 %} is-extra{% endif %}" data-date="{{ item.date | date: '%Y-%m-%d' }}">
+      <time class="news__date" datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: "%b %Y" }}</time>
+      <span class="news__kind news__kind--{{ item.kind }}">{{ item.kind | capitalize }}</span>
+      <p class="news__text">{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+    </li>
+    {%- endfor %}
+  </ol>
+  <button class="btn btn--ghost news__toggle" type="button" aria-expanded="false" data-news-toggle hidden>
+    <span data-news-toggle-label>Show all {{ site.data.news | size }} updates</span>{% include icon.html name="arrow-down" %}
+  </button>
+</section>
+
+<section id="projects" class="section container" aria-labelledby="projects-title">
+  <header class="section__head">
+    <div class="section__heading">
+      <span class="section__num" aria-hidden="true">02</span>
+      <h2 id="projects-title" class="section__title">Projects</h2>
+    </div>
+    <p class="section__lede">Model releases I have worked on, from frontier models to fully open ones with code, data and checkpoints.</p>
+  </header>
+  <div class="feat-list">
+    {%- for e in site.data.projects %}
+    {%- if e.pub %}{% assign p = pubs | where: "id", e.pub | first %}{% else %}{% assign p = e %}{% endif %}
+    {% include pub-card.html pub=p variant="wide" panel=e.panel %}
+    {%- endfor %}
   </div>
 </section>
 
 <section id="research" class="section container" aria-labelledby="research-title">
   <header class="section__head">
     <div class="section__heading">
-      <span class="section__num" aria-hidden="true">02</span>
+      <span class="section__num" aria-hidden="true">03</span>
       <h2 id="research-title" class="section__title">Research</h2>
     </div>
     <p class="section__lede">A path from making vision–language models robust, to composing their skills, to teaching them to reason, and now to connecting understanding with generation.</p>
@@ -165,7 +150,7 @@ redirect_from:
 <section id="experience" class="section container" aria-labelledby="exp-title">
   <header class="section__head">
     <div class="section__heading">
-      <span class="section__num" aria-hidden="true">03</span>
+      <span class="section__num" aria-hidden="true">04</span>
       <h2 id="exp-title" class="section__title">Experience</h2>
     </div>
   </header>
@@ -198,21 +183,6 @@ redirect_from:
     </div>
     <span class="path__edge path__edge--prev" aria-hidden="true">{% include icon.html name="arrow-left" %}</span>
     <span class="path__edge path__edge--next" aria-hidden="true">{% include icon.html name="arrow-right" %}</span>
-  </div>
-</section>
-
-<section id="projects" class="section container" aria-labelledby="projects-title">
-  <header class="section__head">
-    <div class="section__heading">
-      <span class="section__num" aria-hidden="true">04</span>
-      <h2 id="projects-title" class="section__title">Projects</h2>
-    </div>
-    <p class="section__lede">Open multimodal model releases I have worked on, with code, data and checkpoints.</p>
-  </header>
-  <div class="feat-grid">
-    {%- for p in projects %}
-    {% include pub-card.html pub=p %}
-    {%- endfor %}
   </div>
 </section>
 

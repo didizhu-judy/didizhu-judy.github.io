@@ -1,12 +1,19 @@
 {%- assign p = include.pub -%}
 {%- assign primary = p.links | first -%}
-<article class="feat">
+<article class="feat{% if include.variant %} feat--{{ include.variant }}{% endif %}">
+  {%- if include.variant == "wide" %}
+  {%- if include.panel %}{% assign panel = include.panel %}{% else %}{% assign panel = p.title | split: ": " | first %}{% endif %}
+  <a class="feat__media feat__media--name" href="{{ primary.url }}" tabindex="-1" aria-hidden="true">
+    <span class="feat__name">{% for line in panel %}<span>{{ line }}</span>{% endfor %}</span>
+  </a>
+  {%- elsif p.image %}
   <a class="feat__media" href="{{ primary.url }}" tabindex="-1">
     <img src="{{ p.image | relative_url }}" width="{{ p.image_w }}" height="{{ p.image_h }}" alt="{{ p.image_alt | escape }}" loading="lazy" decoding="async">
   </a>
+  {%- endif %}
   <div class="feat__body">
     <div class="feat__meta">
-      <span class="venue venue--{{ p.type }}">{{ p.venue }}</span>
+      <span class="venue{% if p.type %} venue--{{ p.type }}{% endif %}">{{ p.label | default: p.venue }}</span>
       {%- if p.role %}
       <span class="role role--{{ p.role }}">{% if p.role_note %}{{ p.role_note }}{% elsif p.role == "first" %}First author{% elsif p.role == "cofirst" %}Co-first author{% elsif p.role == "core" %}Core contributor{% endif %}</span>
       {%- endif %}
@@ -15,7 +22,9 @@
     {%- assign head = p.title | split: ": " | first -%}
     {%- assign tail = p.title | remove_first: head | remove_first: ": " %}
     <h4 class="feat__title"><a href="{{ primary.url }}"><span class="feat__head">{{ head }}</span>{% if tail != "" %}<span class="sr-only">: </span><span class="feat__tail">{{ tail }}</span>{% endif %}</a></h4>
+    {%- if p.authors %}
     <p class="authors">{% include authors.html pub=p %}</p>
+    {%- endif %}
     <p class="feat__tldr">{{ p.tldr }}</p>
     {% include pub-links.html pub=p scope="feat" %}
   </div>

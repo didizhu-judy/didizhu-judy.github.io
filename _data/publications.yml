@@ -15,12 +15,13 @@
 #   role        optional badge: first | cofirst | core
 #   role_note   optional text that replaces the default badge text
 #   selected    true to feature it under Publications > Selected (first-author papers)
-#   project     true to feature it under Projects instead (open model releases)
 #   image       figure for selected papers (+ image_w / image_h in pixels, image_alt)
-#   tldr        one or two sentences for selected papers
+#   tldr        one or two sentences for selected papers and projects
 #   arxiv       arXiv id, used for the BibTeX eprint field
 #   bibtex_type / howpublished / bib_note   optional BibTeX overrides
 #   links       ordered list of {label, url}; the first one is the title link
+#
+# The Projects section is ordered in _data/projects.yml, which points at entries here by id.
 
 - id: gao2026adavig
   title: "Model Guides You How to Draw: Adaptive Visual Gating for Unified Multimodal Reasoning"
@@ -74,7 +75,6 @@
   year: 2026
   themes: [reason]
   role: core
-  project: true
   image: images/pubs/llava-ov2.webp
   image_w: 793
   image_h: 487
@@ -141,7 +141,6 @@
   first_author: true
   role: first
   role_note: "First author · RL section"
-  project: true
   image: images/pubs/llava-ov15-rl.webp
   image_w: 1008
   image_h: 386

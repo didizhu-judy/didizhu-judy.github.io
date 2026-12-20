@@ -1,0 +1,36 @@
+# Projects section on the homepage, in display order.
+#
+# An entry is either
+#   pub: <id>   a publication from publications.yml; the card reuses its title,
+#               venue, role, tldr, links and BibTeX (not its figure)
+# or a standalone release that is not one of my papers. Standalone entries are
+# shown only here: never in the publication list, filters, counts or BibTeX.
+#
+# Every project card shows the model name in place of a figure.
+#   panel       optional lines for that name (default: the title before ": ");
+#               break long names deliberately, e.g. [LLaVA-OneVision, "1.5-RL"]
+#
+# Fields for standalone entries
+#   id          unique key
+#   title       card title
+#   label       shown where a paper's venue would be
+#   role        badge style (e.g. contributor); role_note is the badge text
+#   tldr        one line under the title
+#   links       ordered list of {label, url}; the first one is the title link
+
+- id: minimax-m4
+  title: "MiniMax-M4"
+  label: "Frontier model · 2026"
+  role: contributor
+  role_note: "Contributor · multimodal post-training"
+  tldr: "A 2.74T-parameter multimodal mixture-of-experts model. I contributed to multimodal post-training."
+  panel: [MiniMax-M4]
+  links:
+    - { label: GitHub, url: "https://github.com/MiniMax-AI/MiniMax-M4" }
+    - { label: Blog, url: "https://minimax.io/blog/m4" }
+
+- pub: an2026llavaonevision2
+  panel: [LLaVA-OneVision, "2"]
+
+- pub: zhu2025llavaonevision15rl
+  panel: [LLaVA-OneVision, "1.5-RL"]

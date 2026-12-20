@@ -974,19 +974,12 @@
 
   /* ---------- Copy buttons ---------- */
   document.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-copy-text], [data-copy-from]');
+    var btn = e.target.closest('[data-copy-from]');
     if (!btn) return;
-    var text, label;
-    if (btn.hasAttribute('data-copy-text')) {
-      text = btn.getAttribute('data-copy-text');
-      label = btn.getAttribute('data-copy-label') || 'Text';
-    } else {
-      var src = document.getElementById(btn.getAttribute('data-copy-from'));
-      text = src ? $('code', src).textContent : '';
-      label = 'BibTeX';
-    }
+    var src = document.getElementById(btn.getAttribute('data-copy-from'));
+    var text = src ? $('code', src).textContent : '';
     copyText(text).then(function () {
-      say(label + ' copied');
+      say('BibTeX copied');
       var span = $('span', btn);
       if (span) {
         var before = span.textContent;

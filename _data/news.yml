@@ -6,7 +6,7 @@
 
 - date: 2026-12-04
   kind: release
-  text: "Released [MiniMax-M4](https://github.com/MiniMax-AI/MiniMax-M4), a 2.74T-parameter multimodal MoE model (contributor, multimodal agentic post-training)."
+  text: "Released [MiniMax-M4](https://github.com/MiniMax-AI/MiniMax-M4), a 2.74T-parameter multimodal MoE model (contributor, multimodal post-training). Glad to play a part on the road to AGI!"
 
 - date: 2026-09-26
   kind: paper
