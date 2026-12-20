@@ -59,6 +59,14 @@ redirect_from:
 
     <div class="hero__strip">
       <p class="hero__bio">Postdoc at Imperial College London with <a href="https://jiankangdeng.github.io/">Prof. Jiankang Deng</a> and <a href="https://wp.doc.ic.ac.uk/szafeiri/">Prof. Stefanos Zafeiriou</a>, working on <em>post-training</em> large multimodal models: reinforcement learning for reasoning and perception, <em>multimodal agents</em> and <em>generation</em>. Ph.D. from Zhejiang University.</p>
+      <div class="hero__models">
+        <span class="hero__models-label" id="hero-models">Contributed to</span>
+        <ul aria-labelledby="hero-models">
+          <li><a href="https://arxiv.org/abs/2612.11484">MiniMax-M4</a></li>
+          <li><a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2/">LLaVA-OneVision-2</a></li>
+          <li><a href="https://arxiv.org/abs/2509.23661">LLaVA-OneVision-1.5</a></li>
+        </ul>
+      </div>
       <ul class="hero__links" aria-label="Profiles">
         <li><a class="icon-btn icon-btn--outline" href="{{ site.author.scholar }}" aria-label="Google Scholar" title="Google Scholar">{% include icon.html name="scholar" %}</a></li>
         <li><a class="icon-btn icon-btn--outline" href="{{ site.author.github }}" aria-label="GitHub" title="GitHub">{% include icon.html name="github" %}</a></li>
@@ -101,7 +109,7 @@ redirect_from:
   <div class="feat-list">
     {%- for e in site.data.projects %}
     {%- if e.pub %}{% assign p = pubs | where: "id", e.pub | first %}{% else %}{% assign p = e %}{% endif %}
-    {% include pub-card.html pub=p variant="wide" panel=e.panel %}
+    {% include pub-card.html pub=p variant="wide" panel=e.panel link_labels="Project,Paper,Code,Models,Data" %}
     {%- endfor %}
   </div>
 </section>

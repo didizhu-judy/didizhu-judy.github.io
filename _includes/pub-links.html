@@ -1,10 +1,15 @@
-{%- comment -%} Link row for a publication, plus the BibTeX toggle. {%- endcomment -%}
+{%- comment -%} Link row for a publication, plus the BibTeX toggle. link_labels, if
+given, is a comma-separated list of the links to show (add BibTeX to keep it). {%- endcomment -%}
 {%- assign p = include.pub -%}
+{%- assign keep_links = include.link_labels | split: "," -%}
+{%- assign show_bib = p.authors -%}
+{%- if keep_links.size > 0 -%}{%- unless keep_links contains "BibTeX" %}{% assign show_bib = false %}{% endunless -%}{%- endif -%}
 <div class="links">
   {%- if include.lead and include.lead != "" %}<span class="links__lead">{{ include.lead }}</span>{% endif -%}
   {%- for l in p.links -%}
+  {%- if keep_links.size == 0 or keep_links contains l.label -%}
   {%- case l.label -%}
-    {%- when "Code", "GitHub" -%}{%- assign ic = "code" -%}
+    {%- when "Code" -%}{%- assign ic = "code" -%}
     {%- when "Project" -%}{%- assign ic = "globe" -%}
     {%- when "Models" -%}{%- assign ic = "box" -%}
     {%- when "Data" -%}{%- assign ic = "database" -%}
@@ -12,12 +17,13 @@
     {%- else -%}{%- assign ic = "paper" -%}
   {%- endcase %}
   <a class="link-chip" href="{{ l.url }}">{% include icon.html name=ic %}<span>{{ l.label }}</span></a>
+  {%- endif -%}
   {%- endfor %}
-  {%- if p.authors %}
+  {%- if show_bib %}
   <button class="link-chip bib-toggle" type="button" aria-expanded="false" aria-controls="bib-{{ include.scope }}-{{ p.id }}">{% include icon.html name="braces" %}<span>BibTeX</span></button>
   {%- endif %}
 </div>
-{%- if p.authors %}
+{%- if show_bib %}
 <div class="bib" id="bib-{{ include.scope }}-{{ p.id }}" hidden>
   {%- capture bib -%}{% include bibtex.html pub=p %}{%- endcapture %}
   <pre><code translate="no">{{ bib | strip | escape }}</code></pre>

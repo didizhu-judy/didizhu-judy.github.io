@@ -25,7 +25,7 @@ location from `author` in `_config.yml`. Its back shows a QR code for the site
 (`_includes/qr-home.svg`) and a "Save contact" link to `didi-zhu.vcf`, which is filled in
 from the same settings. If the site address ever changes, regenerate the QR code.
 | Name, links, email | `_config.yml` |
-| Hero text and bio | `index.html`, the `hero` section |
+| Hero text, bio and models | `index.html`, the `hero` section |
 
 ### Add a news item
 

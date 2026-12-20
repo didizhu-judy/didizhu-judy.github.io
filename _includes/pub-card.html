@@ -26,6 +26,6 @@
     <p class="authors">{% include authors.html pub=p %}</p>
     {%- endif %}
     <p class="feat__tldr">{{ p.tldr }}</p>
-    {% include pub-links.html pub=p scope="feat" %}
+    {% include pub-links.html pub=p scope="feat" link_labels=include.link_labels %}
   </div>
 </article>

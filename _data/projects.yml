@@ -2,9 +2,12 @@
 #
 # An entry is either
 #   pub: <id>   a publication from publications.yml; the card reuses its title,
-#               venue, role, tldr, links and BibTeX (not its figure)
+#               venue, role, tldr and links (not its figure)
 # or a standalone release that is not one of my papers. Standalone entries are
 # shown only here: never in the publication list, filters, counts or BibTeX.
+#
+# Project cards show only the Project, Paper, Code, Models and Data links (set
+# in index.html), with no BibTeX; the Publications section keeps all of them.
 #
 # Every project card shows the model name in place of a figure.
 #   panel       optional lines for that name (default: the title before ": ");
@@ -26,8 +29,8 @@
   tldr: "A 2.74T-parameter multimodal mixture-of-experts model. I contributed to multimodal post-training."
   panel: [MiniMax-M4]
   links:
-    - { label: GitHub, url: "https://github.com/MiniMax-AI/MiniMax-M4" }
-    - { label: Blog, url: "https://minimax.io/blog/m4" }
+    - { label: Paper, url: "https://arxiv.org/abs/2612.11484" }
+    - { label: Code, url: "https://github.com/MiniMax-AI/MiniMax-M4" }
 
 - pub: an2026llavaonevision2
   panel: [LLaVA-OneVision, "2"]

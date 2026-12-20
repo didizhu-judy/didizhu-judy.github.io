@@ -40,6 +40,7 @@
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --font-display: "Instrument Serif", "Times New Roman", Times, serif;
 
   /* Type scale: every font size on the page is one of these six. */
   --fs-xs: 12px;       /* labels, badges, counts */
@@ -682,22 +683,38 @@ main:focus:not(:focus-visible) { outline: none; }
   mask-image: radial-gradient(ellipse 72% 120% at 82% 40%, #000 35%, transparent 82%);
 }
 
-/* Under the card: a one-paragraph bio and the profile links, unboxed. */
+/* Under the card: a one-paragraph bio with a line of models beneath it, and the
+   profile links beside both, unboxed. */
 .hero__strip {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px 32px;
+  gap: 8px 32px;
 }
 .hero__bio { color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.65; }
 .hero__bio em { font-style: normal; font-weight: 700; color: var(--accent-ink); }
-.hero__links { list-style: none; display: flex; gap: 6px; }
+.hero__links { grid-column: 2; grid-row: 1 / span 2; list-style: none; display: flex; gap: 6px; }
 .hero__links .icon-btn:hover { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-wash); }
+.hero__models { color: var(--ink-3); font-size: var(--fs-sm); line-height: 1.65; }
+.hero__models-label {
+  margin-right: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hero__models ul,
+.hero__models li { display: inline; }
+.hero__models li { white-space: nowrap; }
+.hero__models li:not(:last-child)::after { content: "·"; content: "·" / ""; margin: 0 0.2em 0 0.45em; }
+.hero__models a { font-weight: 600; text-decoration-color: transparent; }
+.hero__models a:hover { text-decoration-color: currentColor; }
 
 @media (max-width: 640px) {
   .bento { gap: 20px; }
   .tile { border-radius: 18px; }
   .hero__strip { grid-template-columns: minmax(0, 1fr); }
+  .hero__links { grid-area: auto; margin-top: 6px; }
 }
 
 /* ---------- Sections ---------- */
@@ -1115,8 +1132,9 @@ html.js .news:not(.is-expanded) .is-extra { display: none; }
   .feat-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Projects: one card per row, the model name beside the text. */
-.feat-list { display: grid; gap: 16px; }
+/* Projects: one card per row, every row as tall as the tallest, the model name
+   beside the text. */
+.feat-list { display: grid; grid-auto-rows: 1fr; gap: 16px; }
 .feat--wide { flex-direction: row; }
 .feat--wide .feat__media {
   flex: 0 0 40%;
@@ -1128,9 +1146,9 @@ html.js .news:not(.is-expanded) .is-extra { display: none; }
 }
 .feat--wide .feat__body { min-width: 0; padding: 22px 24px 24px; }
 
-/* Each project shows its name instead of a figure, set thin like the name on
-   the card, over a faint patch field. The type scales with the panel so the
-   longest line still fits on narrow cards. */
+/* Each project shows its name instead of a figure, in an italic display serif
+   over a faint patch field. The type scales with the panel so the longest line
+   still fits on narrow cards, also in the fallback serif. */
 .feat__media--name {
   position: relative;
   container-type: inline-size;
@@ -1152,16 +1170,18 @@ html.js .news:not(.is-expanded) .is-extra { display: none; }
   display: flex;
   flex-direction: column;
   align-items: center;
+  font-family: var(--font-display);
   font-size: var(--fs-xl);
-  font-size: min(var(--fs-xl), 11cqi);
-  font-weight: 300;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: min(var(--fs-display), 13cqi);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.05;
   text-align: center;
   white-space: nowrap;
 }
 
 @media (max-width: 640px) {
+  .feat-list { grid-auto-rows: auto; }
   .feat--wide { flex-direction: column; }
   .feat--wide .feat__media { flex-basis: auto; aspect-ratio: 5 / 2; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .feat--wide .feat__body { padding: 20px 22px 22px; }
