@@ -29,6 +29,7 @@
   tldr: "A 2.74T-parameter multimodal mixture-of-experts model. I contributed to multimodal post-training."
   panel: [MiniMax-M4]
   links:
+    - { label: Project, url: "https://www.minimax.io/blog/m4" }
     - { label: Paper, url: "https://arxiv.org/abs/2612.11484" }
     - { label: Code, url: "https://github.com/MiniMax-AI/MiniMax-M4" }
 

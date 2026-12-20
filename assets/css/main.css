@@ -695,7 +695,14 @@ main:focus:not(:focus-visible) { outline: none; }
 .hero__bio em { font-style: normal; font-weight: 700; color: var(--accent-ink); }
 .hero__links { grid-column: 2; grid-row: 1 / span 2; list-style: none; display: flex; gap: 6px; }
 .hero__links .icon-btn:hover { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-wash); }
-.hero__models { color: var(--ink-3); font-size: var(--fs-sm); line-height: 1.65; }
+.hero__models {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+}
 .hero__models-label {
   margin-right: 6px;
   font-size: var(--fs-xs);
