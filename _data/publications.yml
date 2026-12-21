@@ -79,10 +79,10 @@
   image_w: 793
   image_h: 487
   image_alt: "LLaVA-OneVision-2 architecture: the OneVision-Encoder turns native-resolution images and long videos, as I- and P-frame tokens, into vision tokens for an LLM decoder."
-  tldr: "An open 8B model unifying image, long-video and spatial understanding. I worked on the video data engine and evaluation."
+  tldr: "An open 8B model unifying image, long-video and spatial understanding. I was responsible for codec optimization and the video data engine."
   arxiv: "2605.25979"
   links:
-    - { label: Project, url: "https://evolvinglmms-lab.github.io/LLaVA-OneVision-2/" }
+    - { label: Project, url: "https://evolvinglmms-lab.github.io/LLaVA-OneVision-2.5/" }
     - { label: Paper, url: "https://arxiv.org/abs/2605.25979" }
     - { label: Code, url: "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2" }
     - { label: Models, url: "https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct" }

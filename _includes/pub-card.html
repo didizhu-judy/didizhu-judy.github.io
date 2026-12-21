@@ -1,12 +1,9 @@
+{%- comment -%} A publication or project card. variant="wide" is the full-width,
+text-only project card; other cards show the paper's figure, if it has one. {%- endcomment -%}
 {%- assign p = include.pub -%}
 {%- assign primary = p.links | first -%}
 <article class="feat{% if include.variant %} feat--{{ include.variant }}{% endif %}">
-  {%- if include.variant == "wide" %}
-  {%- if include.panel %}{% assign panel = include.panel %}{% else %}{% assign panel = p.title | split: ": " | first %}{% endif %}
-  <a class="feat__media feat__media--name" href="{{ primary.url }}" tabindex="-1" aria-hidden="true">
-    <span class="feat__name">{% for line in panel %}<span>{{ line }}</span>{% endfor %}</span>
-  </a>
-  {%- elsif p.image %}
+  {%- if p.image and include.variant != "wide" %}
   <a class="feat__media" href="{{ primary.url }}" tabindex="-1">
     <img src="{{ p.image | relative_url }}" width="{{ p.image_w }}" height="{{ p.image_h }}" alt="{{ p.image_alt | escape }}" loading="lazy" decoding="async">
   </a>

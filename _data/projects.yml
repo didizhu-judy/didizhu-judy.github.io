@@ -9,14 +9,11 @@
 # Project cards show only the Project, Paper, Code, Models and Data links (set
 # in index.html), with no BibTeX; the Publications section keeps all of them.
 #
-# Every project card shows the model name in place of a figure.
-#   panel       optional lines for that name (default: the title before ": ");
-#               break long names deliberately, e.g. [LLaVA-OneVision, "1.5-RL"]
-#
 # Fields for standalone entries
 #   id          unique key
 #   title       card title
 #   label       shown where a paper's venue would be
+#   type        label style, as in publications.yml (report = muted, like tech reports)
 #   role        badge style (e.g. contributor); role_note is the badge text
 #   tldr        one line under the title
 #   links       ordered list of {label, url}; the first one is the title link
@@ -24,17 +21,15 @@
 - id: minimax-m4
   title: "MiniMax-M4"
   label: "Frontier model · 2026"
+  type: report
   role: contributor
   role_note: "Contributor · multimodal post-training"
   tldr: "A 2.74T-parameter multimodal mixture-of-experts model. I contributed to multimodal post-training."
-  panel: [MiniMax-M4]
   links:
     - { label: Project, url: "https://www.minimax.io/blog/m4" }
     - { label: Paper, url: "https://arxiv.org/abs/2612.11484" }
     - { label: Code, url: "https://github.com/MiniMax-AI/MiniMax-M4" }
 
 - pub: an2026llavaonevision2
-  panel: [LLaVA-OneVision, "2"]
 
 - pub: zhu2025llavaonevision15rl
-  panel: [LLaVA-OneVision, "1.5-RL"]

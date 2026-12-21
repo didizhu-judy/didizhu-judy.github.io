@@ -63,7 +63,7 @@ redirect_from:
         <span class="hero__models-label" id="hero-models">Contributed to</span>
         <ul aria-labelledby="hero-models">
           <li><a href="https://arxiv.org/abs/2612.11484">MiniMax-M4</a></li>
-          <li><a href="https://evolvinglmms-lab.github.io/LLaVA-OneVision-2/">LLaVA-OneVision-2</a></li>
+          <li><a href="https://arxiv.org/abs/2605.25979">LLaVA-OneVision-2</a></li>
           <li><a href="https://arxiv.org/abs/2509.23661">LLaVA-OneVision-1.5</a></li>
         </ul>
       </div>
@@ -109,7 +109,7 @@ redirect_from:
   <div class="feat-list">
     {%- for e in site.data.projects %}
     {%- if e.pub %}{% assign p = pubs | where: "id", e.pub | first %}{% else %}{% assign p = e %}{% endif %}
-    {% include pub-card.html pub=p variant="wide" panel=e.panel link_labels="Project,Paper,Code,Models,Data" %}
+    {% include pub-card.html pub=p variant="wide" link_labels="Project,Paper,Code,Models,Data" %}
     {%- endfor %}
   </div>
 </section>

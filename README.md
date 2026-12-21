@@ -61,9 +61,8 @@ until a visitor clicks "Show all".
 BibTeX is generated from these fields. To feature a first-author paper as a card with a
 figure under Publications > Selected, add `selected: true` plus `image`, `image_w`,
 `image_h`, `image_alt` and a one-line `tldr`. To show a paper under Projects, list its id
-as `- pub: <id>` in `_data/projects.yml` and give it a `tldr`. Project cards show the
-model name instead of a figure (optional `panel` lines in `projects.yml` set where it
-breaks). Releases that are not my papers go in `_data/projects.yml` as standalone
+as `- pub: <id>` in `_data/projects.yml` and give it a `tldr`; project cards are
+text only. Releases that are not my papers go in `_data/projects.yml` as standalone
 entries, so they never appear in the publication list or BibTeX.
 Figures go in `images/pubs/` as WebP, about 1200 px wide.
 

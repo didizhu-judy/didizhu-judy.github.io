@@ -40,7 +40,6 @@
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --font-display: "Instrument Serif", "Times New Roman", Times, serif;
 
   /* Type scale: every font size on the page is one of these six. */
   --fs-xs: 12px;       /* labels, badges, counts */
@@ -1139,59 +1138,19 @@ html.js .news:not(.is-expanded) .is-extra { display: none; }
   .feat-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Projects: one card per row, every row as tall as the tallest, the model name
-   beside the text. */
-.feat-list { display: grid; grid-auto-rows: 1fr; gap: 16px; }
-.feat--wide { flex-direction: row; }
-.feat--wide .feat__media {
-  flex: 0 0 40%;
-  aspect-ratio: auto;
-  min-height: 196px;
-  padding: clamp(14px, 1.8vw, 18px);
-  border-bottom: 0;
-  border-right: 1px solid var(--line);
-}
-.feat--wide .feat__body { min-width: 0; padding: 22px 24px 24px; }
-
-/* Each project shows its name instead of a figure, in an italic display serif
-   over a faint patch field. The type scales with the panel so the longest line
-   still fits on narrow cards, also in the fallback serif. */
-.feat__media--name {
-  position: relative;
-  container-type: inline-size;
-  background: linear-gradient(140deg, var(--accent-wash), color-mix(in oklab, var(--t-align) 12%, var(--paper-2)));
-  color: var(--accent-ink);
-  text-decoration: none;
-}
-.feat__media--name::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 30%, transparent) 1.2px, transparent 1.7px) 0 0 / 14px 14px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 80% 20%, #000 15%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 80% at 80% 20%, #000 15%, transparent 75%);
-  pointer-events: none;
-}
-.feat__name {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  font-size: min(var(--fs-display), 13cqi);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.05;
-  text-align: center;
-  white-space: nowrap;
-}
+/* Projects: one full-width, text-only card per row, every row as tall as the
+   tallest. The text is centred, so a shorter card has no gap above its links. */
+.feat-list { display: grid; grid-auto-rows: 1fr; gap: 14px; }
+.feat--wide .feat__body { justify-content: center; gap: 6px; padding: 16px 22px; }
+.feat--wide .feat__title { margin-top: 0; }
+.feat--wide .feat__tail { margin-top: 2px; line-height: 1.35; }
+.feat--wide .authors { font-size: var(--fs-xs); line-height: 1.5; }
+.feat--wide .feat__tldr { line-height: 1.5; }
+.feat--wide .links { margin-top: 0; padding-top: 2px; }
 
 @media (max-width: 640px) {
   .feat-list { grid-auto-rows: auto; }
-  .feat--wide { flex-direction: column; }
-  .feat--wide .feat__media { flex-basis: auto; aspect-ratio: 5 / 2; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
-  .feat--wide .feat__body { padding: 20px 22px 22px; }
+  .feat--wide .feat__body { padding: 16px 18px 18px; }
 }
 
 /* Link chips and BibTeX */
