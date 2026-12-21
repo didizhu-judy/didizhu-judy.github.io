@@ -128,7 +128,7 @@
 
 - id: zhu2025llavaonevision15rl
   title: "LLaVA-OneVision-1.5-RL: Unlocking Multimodal Reasoning via Lightweight Reinforcement Learning"
-  short: LLaVA-OneVision-1.5-RL
+  short: LLaVA-OneVision-1.5
   authors: "Didi Zhu, Zhiyu Qu, Zerui Chen, Polydefkis Gkagkos, Xiang An, Bo Li"
   venue: "Tech Report 2025"
   venue_full: "RL section of the LLaVA-OneVision-1.5 technical report"
