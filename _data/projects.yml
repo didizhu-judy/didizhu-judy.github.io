@@ -3,6 +3,8 @@
 # An entry is either
 #   pub: <id>   a publication from publications.yml; the card reuses its title,
 #               venue, role, tldr and links (not its figure)
+#               title (optional) replaces the paper title on the card only,
+#               e.g. to show the model name rather than a section's name
 # or a standalone release that is not one of my papers. Standalone entries are
 # shown only here: never in the publication list, filters, counts or BibTeX.
 #
@@ -33,3 +35,4 @@
 - pub: an2026llavaonevision2
 
 - pub: zhu2025llavaonevision15rl
+  title: "LLaVA-OneVision-1.5: Unlocking Multimodal Reasoning via Lightweight Reinforcement Learning"

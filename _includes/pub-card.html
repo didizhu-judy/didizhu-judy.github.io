@@ -16,8 +16,9 @@ text-only project card; other cards show the paper's figure, if it has one. {%- 
       {%- endif %}
       <span class="feat__themes" aria-hidden="true">{% for t in p.themes %}<span class="dot dot--{{ t }}"></span>{% endfor %}</span>
     </div>
-    {%- assign head = p.title | split: ": " | first -%}
-    {%- assign tail = p.title | remove_first: head | remove_first: ": " %}
+    {%- assign title = include.title | default: p.title -%}
+    {%- assign head = title | split: ": " | first -%}
+    {%- assign tail = title | remove_first: head | remove_first: ": " %}
     <h4 class="feat__title"><a href="{{ primary.url }}"><span class="feat__head">{{ head }}</span>{% if tail != "" %}<span class="sr-only">: </span><span class="feat__tail">{{ tail }}</span>{% endif %}</a></h4>
     {%- if p.authors %}
     <p class="authors">{% include authors.html pub=p %}</p>

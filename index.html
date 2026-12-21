@@ -109,7 +109,7 @@ redirect_from:
   <div class="feat-list">
     {%- for e in site.data.projects %}
     {%- if e.pub %}{% assign p = pubs | where: "id", e.pub | first %}{% else %}{% assign p = e %}{% endif %}
-    {% include pub-card.html pub=p variant="wide" link_labels="Project,Paper,Code,Models,Data" %}
+    {% include pub-card.html pub=p title=e.title variant="wide" link_labels="Project,Paper,Code,Models,Data" %}
     {%- endfor %}
   </div>
 </section>
